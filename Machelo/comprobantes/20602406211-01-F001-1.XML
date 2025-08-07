@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Invoice xmlns="urn:oasis:names:specification:ubl:schema:xsd:Invoice-2" xmlns:cac="urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2" xmlns:cbc="urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2" xmlns:ccts="urn:un:unece:uncefact:documentation:2" xmlns:ds="http://www.w3.org/2000/09/xmldsig#" xmlns:ext="urn:oasis:names:specification:ubl:schema:xsd:CommonExtensionComponents-2" xmlns:qdt="urn:oasis:names:specification:ubl:schema:xsd:QualifiedDatatypes-2" xmlns:udt="urn:un:unece:uncefact:data:specification:UnqualifiedDataTypesSchemaModule:2" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+<ext:UBLExtensions>
+<ext:UBLExtension>
+<ext:ExtensionContent>
+<Signature xmlns="http://www.w3.org/2000/09/xmldsig#" Id="SignatureSP">
+<SignedInfo>
+<CanonicalizationMethod Algorithm="http://www.w3.org/2001/10/xml-exc-c14n#"/>
+<SignatureMethod Algorithm="http://www.w3.org/2000/09/xmldsig#rsa-sha1"/>
+<Reference URI="">
+<Transforms>
+<Transform Algorithm="http://www.w3.org/2000/09/xmldsig#enveloped-signature"/>
+</Transforms>
+<DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha1"/>
+<DigestValue>p/hxp9+aTAFMOKjK6pu0ZIIMTb0=</DigestValue>
+</Reference>
+</SignedInfo>
+<SignatureValue>lLjSO/rEAR80j6lPBi0kD4spVEorPcRBl2HPHMGaRuEQVxSl9ENINzan+FZrGXJk
+xqv/V2hIPHaDOeGJkS06QSPlaEQAzjkpj5V4ygTdnaUYo8RgH0npPdSkDH0t2NW1
+a9yqIBQmuSICBYHM+mRtIvgJaLYfCuzMH3jJIrc2HSbsiUq30YW5Ta2W1H5EiyiX
+MKgUmfcscK0f30nJfiN2j7qg/zthpsjG52rgjLw+3KSkRFNEDWwTK+x33l3mI8yi
+1wSZqj+DaEjM5FZrQy2Ng2OQbRyPGiuLIVuHP/oWdjnU47GxVCn3D5uqWqeA7j+U
+2OfyD/DoMv0Bcob918/T+Q==</SignatureValue>
+<KeyInfo>
+<X509Data>
+<X509SubjectName>CN=||USO TRIBUTARIO|| INVERSIONES ALIMENTARIAS MACHELO EMPRESA INDIVIDUAL DE RESPONSABILIDAD LIMITADA CDT 20602406211,OU=20602406211,OU=EREP_SUNAT_2021000174931,organizationIdentifier=NTRPE-20602406211,O=INVERSIONES ALIMENTARIAS MACHELO EMPRESA INDIVIDUAL DE RESPONSABILIDAD LIMITADA,L=AREQUIPA,ST=AREQUIPA-AREQUIPA,C=PE</X509SubjectName>
+<X509Certificate>MIIJADCCBuigAwIBAgIUGKciob8k2S02N/IMR8dTLroA6gAwDQYJKoZIhvcNAQEL
+BQAwbDELMAkGA1UEBhMCUEUxPDA6BgNVBAoMM1JlZ2lzdHJvIE5hY2lvbmFsIGRl
+IElkZW50aWZpY2FjacOzbiB5IEVzdGFkbyBDaXZpbDEfMB0GA1UEAwwWRUNFUC1S
+RU5JRUMgQ0EgQ2xhc3MgMTAeFw0yMTA5MDYyMTAxMzRaFw0yNDA5MDUyMTAxMzRa
+MIIBaDELMAkGA1UEBhMCUEUxGjAYBgNVBAgMEUFSRVFVSVBBLUFSRVFVSVBBMREw
+DwYDVQQHDAhBUkVRVUlQQTFYMFYGA1UECgxPSU5WRVJTSU9ORVMgQUxJTUVOVEFS
+SUFTIE1BQ0hFTE8gRU1QUkVTQSBJTkRJVklEVUFMIERFIFJFU1BPTlNBQklMSURB
+RCBMSU1JVEFEQTEaMBgGA1UEYQwRTlRSUEUtMjA2MDI0MDYyMTExITAfBgNVBAsM
+GEVSRVBfU1VOQVRfMjAyMTAwMDE3NDkzMTEUMBIGA1UECwwLMjA2MDI0MDYyMTEx
+ezB5BgNVBAMMcnx8VVNPIFRSSUJVVEFSSU98fCBJTlZFUlNJT05FUyBBTElNRU5U
+QVJJQVMgTUFDSEVMTyBFTVBSRVNBIElORElWSURVQUwgREUgUkVTUE9OU0FCSUxJ
+REFEIExJTUlUQURBIENEVCAyMDYwMjQwNjIxMTCCASIwDQYJKoZIhvcNAQEBBQAD
+ggEPADCCAQoCggEBALn1TB1opwHj9GwuCW/kNW+Lgiq+35Mvq7wjSmYKrhns+/WX
+R/9Cik1YWhjkj7+UoGbcVwOjEAJQXsejl/mAybf1XlNe/MUiIan9+3MXsCge+VsN
+ALHQb9+sSd8UNYpmgoKWe58aQ1T0cxGIrkd+GELJMFibdtk3+h5SD1xPMnBrjama
+FYOk0hraPpPm8IDGZibKqVz9kfiEOYNqUsLqK3AWNpIXkKuEA4LoTi+/KY99nMkU
+uLU9Bn8mUwTx+i2dKAwLpuv3C+D+8nYBBpqh/v4cvV7mLYmA7zqI9NOJuXunAo6e
+U8LwV6pxIM1AIS2I9AEZMmNl3UDCEK66vcXxA1ECAwEAAaOCA5owggOWMAwGA1Ud
+EwEB/wQCMAAwHwYDVR0jBBgwFoAUQxVu8NPRaxspM0EtVaxxItE8pV0wbgYIKwYB
+BQUHAQEEYjBgMDcGCCsGAQUFBzAChitodHRwOi8vY3J0LnJlbmllYy5nb2IucGUv
+cm9vdDMvY2FjbGFzczEuY3J0MCUGCCsGAQUFBzABhhlodHRwOi8vb2NzcC5yZW5p
+ZWMuZ29iLnBlMIICNwYDVR0gBIICLjCCAiowdwYRKwYBBAGCk2QCAQMBAGWHaAAw
+YjAxBggrBgEFBQcCARYlaHR0cHM6Ly93d3cucmVuaWVjLmdvYi5wZS9yZXBvc2l0
+b3J5LzAtBggrBgEFBQcCARYhUG9s7XRpY2EgR2VuZXJhbCBkZSBDZXJ0aWZpY2Fj
+afNuMIHEBhErBgEEAYKTZAIBAwEAZ4doADCBrjAyBggrBgEFBQcCARYmaHR0cHM6
+Ly9wa2kucmVuaWVjLmdvYi5wZS9yZXBvc2l0b3Jpby8weAYIKwYBBQUHAgIwbB5q
+AEQAZQBjAGwAYQByAGEAYwBpAPMAbgAgAGQAZQAgAFAAcgDhAGMAdABpAGMAYQBz
+ACAAZABlACAAQwBlAHIAdABpAGYAaQBjAGEAYwBpAPMAbgAgAEUAQwBFAFAALQBS
+AEUATgBJAEUAQzCB5wYRKwYBBAGCk2QCAQMBAWeHcwMwgdEwgc4GCCsGAQUFBwIC
+MIHBHoG+AEMAZQByAHQAaQBmAGkAYwBhAGQAbwAgAEQAaQBnAGkAdABhAGwAIABU
+AHIAaQBiAHUAdABhAHIAaQBvACAAcABhAHIAYQAgAEEAZwBlAG4AdABlACAAQQB1
+AHQAbwBtAGEAdABpAHoAYQBkAG8AIABDAGwAYQBzAHMAIAAxACwAIABlAG4AIABj
+AHUAbQBwAGwAaQBtAGkAZQBuAHQAbwAgAGQAZQBsACAARABMACAATgC6ACAAMQAz
+ADcAMDATBgNVHSUEDDAKBggrBgEFBQcDBDB2BgNVHR8EbzBtMDSgMqAwhi5odHRw
+Oi8vY3JsLnJlbmllYy5nb2IucGUvY3JsL3NoYTIvY2FjbGFzczEuY3JsMDWgM6Ax
+hi9odHRwOi8vY3JsMi5yZW5pZWMuZ29iLnBlL2NybC9zaGEyL2NhY2xhc3MxLmNy
+bDAdBgNVHQ4EFgQU3aGNveIDW9MMVWplisXa1g+ynwgwDgYDVR0PAQH/BAQDAgbA
+MA0GCSqGSIb3DQEBCwUAA4ICAQAO00qtgr8wg8qrxJ7A5daV8DOM01n1TWsPUTbf
+EbOWfbRRnOAvOxArOgowNTtikpBWjeTjd0zTByJBWc8ivByeQt0Bf5XD8ZIg6m86
+n6fSkmWRtFIdkZJQddCOZlcH6rv6EeqmullsQY6b0mCamoUMSTtTyd5ljVDctjyP
+/w7Z1XhiXmc0cjZRL+aAPUXel6liPkHzJnhMfYYnqUWLd38AZzO2drxCK9ZKz6lr
+y6sumAwe0Ym3NdUy9R6d9IsnsDNvQw8jKm8/UFjnnCMw3hWdyjzDqdcwhPWgzY1/
+CTZ4ooavE7bDWb2qxRxK/G25IeJEDwY/3y03Fetxzj+PSa5bO2pcoRdBsDCd4FJw
++7sDWFpuZnqZmbH+bSevqBhCQBvctgiEyVSZb3X4DoKYuSfogvGDAhc57RoO6V4C
+pdcCgQdykwUB21ggEn8+ofI6cOK6MeblWViSl19EkMZS31QqPOqgK36QstKAGvqN
++umxZEuKeAU/FU2gUoW/NXUFDW8feTjcT+6cxhl8ijtmUm5jEkpBh1CJBmL6e/8r
+h9h4d0aga6kCzxO/9KDU2N91VV67kOxSpoaT39RiRQ0O4k8AMr8Vh/RYmuod2oMK
+pZf70Bnlg4Bn1SRxM+xv+mLanS4aa+AgvE5JQz94escz2d1WZnzplF0quw6YTwqK
+FSY5Bg==</X509Certificate>
+</X509Data>
+</KeyInfo>
+</Signature></ext:ExtensionContent>
+</ext:UBLExtension>
+</ext:UBLExtensions>
+<cbc:UBLVersionID>2.1</cbc:UBLVersionID>
+<cbc:CustomizationID>2.0</cbc:CustomizationID>
+<cbc:ID>F001-1</cbc:ID>
+<cbc:IssueDate>2021-10-19</cbc:IssueDate>
+<cbc:IssueTime>04:33:59</cbc:IssueTime>
+<cbc:InvoiceTypeCode listID="0101">01</cbc:InvoiceTypeCode>
+<cbc:Note languageLocaleID="1000"><![CDATA[SON CUARENTA Y CINCO Y 00/100 SOLES]]></cbc:Note>
+<cbc:DocumentCurrencyCode>PEN</cbc:DocumentCurrencyCode>
+<cac:Signature>
+<cbc:ID>IDSignSP</cbc:ID>
+<cac:SignatoryParty>
+<cac:PartyIdentification>
+<cbc:ID>20602406211</cbc:ID>
+</cac:PartyIdentification>
+<cac:PartyName>
+<cbc:Name><![CDATA[INVERSIONES ALIMENTARIAS MACHELO EMPRESA INDIVIDUAL DE RESPONSABILIDAD LIMITADA]]></cbc:Name>
+</cac:PartyName>
+</cac:SignatoryParty>
+<cac:DigitalSignatureAttachment>
+<cac:ExternalReference>
+<cbc:URI>#SignatureSP</cbc:URI>
+</cac:ExternalReference>
+</cac:DigitalSignatureAttachment>
+</cac:Signature>
+<cac:AccountingSupplierParty>
+<cac:Party>
+<cac:PartyIdentification>
+<cbc:ID schemeID="6">20602406211</cbc:ID>
+</cac:PartyIdentification>
+<cac:PartyName>
+<cbc:Name><![CDATA[-]]></cbc:Name>
+</cac:PartyName>
+<cac:PartyLegalEntity>
+<cbc:RegistrationName><![CDATA[INVERSIONES ALIMENTARIAS MACHELO EMPRESA INDIVIDUAL DE RESPONSABILIDAD LIMITADA]]></cbc:RegistrationName>
+<cac:RegistrationAddress>
+<cbc:ID>040101</cbc:ID>
+<cbc:AddressTypeCode>0000</cbc:AddressTypeCode>
+<cbc:CitySubdivisionName>-</cbc:CitySubdivisionName>
+<cbc:CityName>AREQUIPA</cbc:CityName>
+<cbc:CountrySubentity>AREQUIPA</cbc:CountrySubentity>
+<cbc:District>AREQUIPA</cbc:District>
+<cac:AddressLine>
+<cbc:Line><![CDATA[CAL.RIVERO NRO. 119 AREQUIPA - AREQUIPA - AREQUIPA]]></cbc:Line>
+</cac:AddressLine>
+<cac:Country>
+<cbc:IdentificationCode>PE</cbc:IdentificationCode>
+</cac:Country>
+</cac:RegistrationAddress>
+</cac:PartyLegalEntity>
+<cac:Contact>
+<cbc:Telephone>-</cbc:Telephone>
+<cbc:ElectronicMail>-</cbc:ElectronicMail>
+</cac:Contact>
+</cac:Party>
+</cac:AccountingSupplierParty>
+<cac:AccountingCustomerParty>
+<cac:Party>
+<cac:PartyIdentification>
+<cbc:ID schemeID="6">20603770774</cbc:ID>
+</cac:PartyIdentification>
+<cac:PartyLegalEntity>
+<cbc:RegistrationName><![CDATA[INVERSIONES ALIMENTARIAS COAVELA E.I.R.L. - INVERSIONES COAVELA E.I.R.L.]]></cbc:RegistrationName>
+<cac:RegistrationAddress>
+<cac:AddressLine>
+<cbc:Line><![CDATA[CAL.LOS ZAFIROS NRO. 440 URB. LOS ANGELES AREQUIPA - AREQUIPA - AREQUIPA]]></cbc:Line>
+</cac:AddressLine>
+<cac:Country>
+<cbc:IdentificationCode>PE</cbc:IdentificationCode>
+</cac:Country>
+</cac:RegistrationAddress>
+</cac:PartyLegalEntity>
+<cac:Contact>
+<cbc:Telephone/>
+<cbc:ElectronicMail/>
+</cac:Contact>
+</cac:Party>
+</cac:AccountingCustomerParty>
+<cac:PaymentTerms>
+<cbc:ID>FormaPago</cbc:ID>
+<cbc:PaymentMeansID>Contado</cbc:PaymentMeansID>
+</cac:PaymentTerms>
+<cac:TaxTotal>
+<cbc:TaxAmount currencyID="PEN">6.86</cbc:TaxAmount>
+<cac:TaxSubtotal>
+<cbc:TaxableAmount currencyID="PEN">38.14</cbc:TaxableAmount>
+<cbc:TaxAmount currencyID="PEN">6.86</cbc:TaxAmount>
+<cac:TaxCategory>
+<cac:TaxScheme>
+<cbc:ID>1000</cbc:ID>
+<cbc:Name>IGV</cbc:Name>
+<cbc:TaxTypeCode>VAT</cbc:TaxTypeCode>
+</cac:TaxScheme>
+</cac:TaxCategory>
+</cac:TaxSubtotal>
+</cac:TaxTotal>
+<cac:LegalMonetaryTotal>
+<cbc:LineExtensionAmount currencyID="PEN">38.14</cbc:LineExtensionAmount>
+<cbc:TaxInclusiveAmount currencyID="PEN">45.00</cbc:TaxInclusiveAmount>
+<cbc:AllowanceTotalAmount currencyID="PEN">0.00</cbc:AllowanceTotalAmount>
+<cbc:PayableAmount currencyID="PEN">45.00</cbc:PayableAmount>
+</cac:LegalMonetaryTotal>
+<cac:InvoiceLine>
+<cbc:ID>1</cbc:ID>
+<cbc:InvoicedQuantity unitCode="NIU">1</cbc:InvoicedQuantity>
+<cbc:LineExtensionAmount currencyID="PEN">38.14</cbc:LineExtensionAmount>
+<cac:PricingReference>
+<cac:AlternativeConditionPrice>
+<cbc:PriceAmount currencyID="PEN">45.000000</cbc:PriceAmount>
+<cbc:PriceTypeCode>01</cbc:PriceTypeCode>
+</cac:AlternativeConditionPrice>
+</cac:PricingReference>
+<cac:TaxTotal>
+<cbc:TaxAmount currencyID="PEN">6.86</cbc:TaxAmount>
+<cac:TaxSubtotal>
+<cbc:TaxableAmount currencyID="PEN">38.14</cbc:TaxableAmount>
+<cbc:TaxAmount currencyID="PEN">6.86</cbc:TaxAmount>
+<cac:TaxCategory>
+<cbc:Percent>18.00</cbc:Percent>
+<cbc:TaxExemptionReasonCode>10</cbc:TaxExemptionReasonCode>
+<cac:TaxScheme>
+<cbc:ID>1000</cbc:ID>
+<cbc:Name>IGV</cbc:Name>
+<cbc:TaxTypeCode>VAT</cbc:TaxTypeCode>
+</cac:TaxScheme>
+</cac:TaxCategory>
+</cac:TaxSubtotal>
+</cac:TaxTotal>
+<cac:Item>
+<cbc:Description><![CDATA[1 POLLO A LA BRASA]]></cbc:Description>
+<cac:SellersItemIdentification>
+<cbc:ID>2</cbc:ID>
+</cac:SellersItemIdentification>
+</cac:Item>
+<cac:Price>
+<cbc:PriceAmount currencyID="PEN">38.135593</cbc:PriceAmount>
+</cac:Price>
+</cac:InvoiceLine>
+</Invoice>

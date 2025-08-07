@@ -1,0 +1,23 @@
+SoapSunatCall obj;
+            /*
+            obj.set_str_certificatekeyfile((char *)"mycertificate.pem");
+            obj.set_str_keyfile((char *)"mykey.pem");
+            obj.set_str_password((char *)"RyPwzD52J6tC7LKD");
+            obj.set_str_cafile((char *)"myca.pem");
+            obj.set_str_certfile((char *)"mycert.pem");
+
+            obj.set_str_sec_username((char *)"20603138351LEMENTAN");
+            obj.set_str_sec_password((char *)"rateGENTE1");
+
+            QString str_ruc = "20603138351";
+            */
+            obj.set_str_certificatekeyfile((char *)"mycertificate.pem");
+            obj.set_str_keyfile((char *)"mykey.pem");
+            obj.set_str_password((char *)"WVrtjLJMcCtzbAbp");
+            obj.set_str_cafile((char *)"myca.pem");
+            obj.set_str_certfile((char *)"mycert.pem");
+
+            obj.set_str_sec_username((char *)"20603138351LEMENTAY");
+            obj.set_str_sec_password((char *)"rateGENTE2");
+
+            QString str_ruc = "20603138351";

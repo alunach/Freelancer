@@ -1,0 +1,523 @@
+/*
+    if(ui->lineEdit_serie->text().length() != 4) {
+        QMessageBox::warning(this, "Advertencia", "Ingrese serie de 4 dígitos.", "Aceptar");
+        return;
+    }
+    if(ui->lineEdit_numero->text().length() != 8) {
+        QMessageBox::warning(this, "Advertencia", "Ingrese número de 8 dígitos.", "Aceptar");
+        return;
+    }*/
+    if(ui->lineEdit_nombre->text().compare("") == 0) {
+        QMessageBox::warning(this, "Advertencia", "Ingrese nombre.", "Aceptar");
+        return;
+    }
+
+    if(ui->tableWidget->rowCount() == 0){
+        QMessageBox::warning(this, "Advertencia", "No hay detalle en la venta.", "Aceptar");
+        return;
+    }
+
+    QFile file("print_dorado.dat");
+    if (!file.open(QFile::WriteOnly)) {
+        qDebug() << "Could not open file for writing";
+        return;
+    }
+    QDataStream out(&file);
+    out.setVersion(QDataStream::Qt_4_8);
+
+    // INITIALIZE PRINTER
+    out << (qint64)0x00001B40;
+
+    // DLE ENQ
+    out << (qint64)0x00100502;
+
+    // SELECT CHARACTER CODE TABLE PC850 MULTILINGUAL
+    //out << (qint64)0x001B7402;
+
+    //SYSTEM->insertImage(out, "npedido_leal_gris_epson.png");
+    /*
+    for(int j = 0; j < 4; j++){
+        out<<(qint64)0x0A;
+    }*/
+    //qDebug()<<getchar()<<endl;
+    //SYSTEM->epson_lineFeed(out);
+
+    QVector<QString> centerTexts;
+
+    centerTexts.push_back("RUC: 20603138351");
+    centerTexts.push_back("R. Social: GRUPO INVERSIONES");
+    centerTexts.push_back("EL DORADO E.I.R.L.");
+    centerTexts.push_back("Direccion: ASOC. CIUDAD MUNUCIPAL");
+    centerTexts.push_back("MZA. E, LTE, 8");
+    centerTexts.push_back(" AREQUIPA - AREQUIPA - CERRO COLORADO");
+    centerTexts.push_back(" PERU Tel. 054-315471");
+    centerTexts.push_back("                                          ");
+    centerTexts.push_back("                                          ");
+/*
+    if(str_tipo_item == str_npedido)
+        centerTexts.push_back("Ticket Nota de Pedido");
+
+    if(str_tipo_item == str_salida)
+        centerTexts.push_back("Ticket Salida");
+*/
+    QString operacion = ui->comboBox_operacion->currentText();
+    QString documento = ui->comboBox_documento->currentText();
+    if(documento.compare("Pre-Venta") == 0){
+        centerTexts.push_back("TICKET");
+        centerTexts.push_back("                                          ");
+        QString numero = QString().setNum(ui->lineEdit_numero->text().toInt());
+        centerTexts.push_back("Serie-Nro: " + ui->lineEdit_serie->text() + "-" + numero);
+        if(ui->lineEdit_codigo->text().length() == 8){
+            centerTexts.push_back("DNI: "+ui->lineEdit_codigo->text());
+        }
+        if(ui->lineEdit_codigo->text().length() == 11){
+            centerTexts.push_back("RUC: "+ui->lineEdit_codigo->text());
+        }
+        QString nombre = "Nombre: " + ui->lineEdit_nombre->text();
+        nombre.replace("\t", " ");
+        nombre.replace("\n", " ");
+        nombre.replace("\r", " ");
+
+        if(nombre.length() > 42){
+            int recorrido = 0;
+            while(recorrido < nombre.length()) {
+                if(nombre[recorrido+42-1] == ' '){
+                    centerTexts.push_back(nombre.mid(recorrido, 42));
+                    recorrido += 42;
+                }else{
+                    if(nombre[recorrido+42] == ' '){
+                        centerTexts.push_back(nombre.mid(recorrido, 42));
+                        recorrido += 42;
+                    }else{
+                        int i = recorrido+42-2, count=0;
+                        while(nombre[i] != ' '){
+                            i--;
+                            count++;
+                        }
+                        if(count == 41){
+                            centerTexts.push_back(nombre.mid(recorrido, 42));
+                            recorrido += 42;
+                        }else{
+                            centerTexts.push_back(nombre.mid(recorrido, 42-count-1));
+                            recorrido += 42-count-1;
+                        }
+                    }
+                }
+
+            }
+
+        }else{
+            centerTexts.push_back(nombre);
+        }
+    }
+    if(documento.compare("Boleta") == 0){
+        centerTexts.push_back("BOLETA ELECTRONICA");
+        centerTexts.push_back("                                          ");
+        QString numero = QString().setNum(ui->lineEdit_numero->text().toInt());
+        centerTexts.push_back("Serie-Nro: " + ui->lineEdit_serie->text() + "-" + numero);
+        if(ui->lineEdit_codigo->text().length() == 8){
+            centerTexts.push_back("DNI: "+ui->lineEdit_codigo->text());
+        }
+        QString nombre = "Nombre: " + ui->lineEdit_nombre->text();
+        nombre.replace("\t", " ");
+        nombre.replace("\n", " ");
+        nombre.replace("\r", " ");
+
+        if(nombre.length() > 42){
+            int recorrido = 0;
+            while(recorrido < nombre.length()) {
+                if(nombre[recorrido+42-1] == ' '){
+                    centerTexts.push_back(nombre.mid(recorrido, 42));
+                    recorrido += 42;
+                }else{
+                    if(nombre[recorrido+42] == ' '){
+                        centerTexts.push_back(nombre.mid(recorrido, 42));
+                        recorrido += 42;
+                    }else{
+                        int i = recorrido+42-2, count=0;
+                        while(nombre[i] != ' '){
+                            i--;
+                            count++;
+                        }
+                        if(count == 41){
+                            centerTexts.push_back(nombre.mid(recorrido, 42));
+                            recorrido += 42;
+                        }else{
+                            centerTexts.push_back(nombre.mid(recorrido, 42-count-1));
+                            recorrido += 42-count-1;
+                        }
+                    }
+                }
+
+            }
+
+        }else{
+            centerTexts.push_back(nombre);
+        }
+    }
+    if(documento.compare("Factura") == 0){
+        centerTexts.push_back("FACTURA ELECTRONICA");
+        centerTexts.push_back("                                          ");
+        QString numero = QString().setNum(ui->lineEdit_numero->text().toInt());
+        centerTexts.push_back("Serie-Nro: " + ui->lineEdit_serie->text() + "-" + numero);
+
+        centerTexts.push_back("RUC: " + ui->lineEdit_codigo->text());
+
+        QString nombre = "Razon S.: " + ui->lineEdit_nombre->text();
+        nombre.replace("\t", " ");
+        nombre.replace("\n", " ");
+        nombre.replace("\r", " ");
+
+        if(nombre.length() > 42){
+            int recorrido = 0;
+            while(recorrido < nombre.length()) {
+                if(nombre[recorrido+42-1] == ' '){
+                    centerTexts.push_back(nombre.mid(recorrido, 42));
+                    recorrido += 42;
+                }else{
+                    if(nombre[recorrido+42] == ' '){
+                        centerTexts.push_back(nombre.mid(recorrido, 42));
+                        recorrido += 42;
+                    }else{
+                        int i = recorrido+42-2, count=0;
+                        while(nombre[i] != ' '){
+                            i--;
+                            count++;
+                        }
+                        if(count == 41){
+                            centerTexts.push_back(nombre.mid(recorrido, 42));
+                            recorrido += 42;
+                        }else{
+                            centerTexts.push_back(nombre.mid(recorrido, 42-count-1));
+                            recorrido += 42-count-1;
+                        }
+                    }
+                }
+
+            }
+
+        }else{
+            centerTexts.push_back(nombre);
+        }
+    }
+
+    QString direccion = "Direccion: " + ui->lineEdit_direccion->text();
+    direccion.replace("\t", " ");
+    direccion.replace("\n", " ");
+    direccion.replace("\r", " ");
+
+    if(direccion.length() > 42){
+        int recorrido = 0;
+        while(recorrido < direccion.length()) {
+            if(direccion[recorrido+42-1] == ' '){
+                centerTexts.push_back(direccion.mid(recorrido, 42));
+                recorrido += 42;
+            }else{
+                if(direccion[recorrido+42] == ' '){
+                    centerTexts.push_back(direccion.mid(recorrido, 42));
+                    recorrido += 42;
+                }else{
+                    int i = recorrido+42-2, count=0;
+                    while(direccion[i] != ' '){
+                        i--;
+                        count++;
+                    }
+                    if(count == 41){
+                        centerTexts.push_back(direccion.mid(recorrido, 42));
+                        recorrido += 42;
+                    }else{
+                        centerTexts.push_back(direccion.mid(recorrido, 42-count-1));
+                        recorrido += 42-count-1;
+                    }
+                }
+            }
+
+        }
+
+    }else{
+        centerTexts.push_back(direccion);
+    }
+
+    centerTexts.push_back("                                          ");
+
+    centerTexts.push_back("Fecha: " + ui->dateTimeEdit_fecha_emision->date().toString("dd/MM/yyyy")
+    +" "+"Hora: " + ui->dateTimeEdit_fecha_emision->time().toString("hh:mm:ss"));
+
+    centerTexts.push_back("==========================================");
+    centerTexts.push_back("Cant      Unidad  Descripcion             ");
+    centerTexts.push_back("                             P.Total      ");
+    // Peso 13 P.Unit. 12 P.Total 13
+    centerTexts.push_back("------------------------------------------");
+
+    SYSTEM->centerTexts(centerTexts, 42);
+
+    //out << (qint64)0x1D4C0002;
+
+    for(int i = 0; i < centerTexts.size(); i++){
+        //SYSTEM->insert_left_spaces(centerTexts[i], 3);
+        //SYSTEM->insert_right_spaces(centerTexts[i], 3);
+
+        SYSTEM->epson_printText(out, centerTexts[i]);
+        //SYSTEM->epson_lineFeed(out);
+    }
+    bool hasParrilla = false; bool hasBolsa = false;
+    double val_cantidad = 0.0, val_p_total = 0.0, val_p_total_bolsa = 0.0;
+    //SYSTEM->epson_lineFeed(out);
+    double total = ui->doubleSpinBox_total->value(), igv = 0.18;
+    for(int i = 0; i < ui->tableWidget->rowCount(); i++){
+        QString categoria = ui->tableWidget->item(i, CATEGORIA)->text();
+        //if(categoria.compare("bebidas", Qt::CaseInsensitive) != 0) continue;
+        QString cantidad = ui->tableWidget->item(i, CANTIDAD)->text();
+        QString unidad = ui->tableWidget->item(i, UNIDAD)->text();
+        QString descripcion = ui->tableWidget->item(i, NOMBRE)->text();
+
+        //QString peso = ui->tableWidget->item(i, 3)->text();
+        //QString p_unit = ui->tableWidget->item(i, 4)->text();
+        QString p_total = ui->tableWidget->item(i, PRECIO)->text();
+
+        //int indexPos = descripcion.indexOf("parrilla", Qt::CaseInsensitive);
+        if(descripcion.compare("Res a la Parrilla") == 0 || descripcion.compare("Lechon a la Parrilla") == 0
+                || descripcion.compare("Pechuga a la Parrilla") == 0){
+            val_cantidad += cantidad.toDouble();
+            val_p_total += p_total.toDouble();
+            hasParrilla = true;
+            continue;
+        }
+        if(documento.compare("Boleta") == 0){
+            if(descripcion.compare("Bolsa") == 0){
+                hasBolsa = true;
+                val_p_total_bolsa = p_total.toDouble();
+                continue;
+            }
+        }
+        //double p_total = ui->tableWidget->item(i, 5)->text().toDouble();
+        //QString str_p_total = QString().setNum(p_total, ' ', 1);
+
+        SYSTEM->align_left(cantidad, 10);
+        SYSTEM->align_left(unidad, 8);
+        SYSTEM->align_left(descripcion, 49);
+        //SYSTEM->align_left(peso, 13);
+        //SYSTEM->align_left(p_unit, 12);
+        SYSTEM->justified(p_total, 13);
+
+        QString text = cantidad + unidad
+                + descripcion + "    "
+                + p_total;
+        SYSTEM->epson_printText(out, text);
+
+        centerTexts.push_back("                                    ");
+    }
+    if(hasParrilla){
+        QString categoria = "Parrillas";
+        QString cantidad = QString().setNum(val_cantidad, ' ', 0);
+        QString unidad = "UND";
+        QString descripcion = "Parrilla";
+
+        QString p_total = QString().setNum(val_p_total, ' ', 2);
+
+        SYSTEM->align_left(cantidad, 10);
+        SYSTEM->align_left(unidad, 8);
+        SYSTEM->align_left(descripcion, 49);
+        //SYSTEM->align_left(peso, 13);
+        //SYSTEM->align_left(p_unit, 12);
+        SYSTEM->justified(p_total, 13);
+
+        QString text = cantidad + unidad
+                + descripcion + "    "
+                + p_total;
+        SYSTEM->epson_printText(out, text);
+
+        centerTexts.push_back("                                    ");
+    }
+    double val_icbper = 0.0;
+    for(int i=0; i<ui->tableWidget->rowCount(); i++)
+        val_icbper += ui->tableWidget->item(i, ICBPER)->text().toDouble();
+
+    QString str_st = QString().setNum(total / (1.0 + igv), ' ', 2);
+    SYSTEM->justified(str_st, 6);
+    QString str_i = QString().setNum(total / (1.0 + igv) * igv, ' ', 2);
+    SYSTEM->justified(str_i, 6);
+    QString str_icbper_valtext = QString().setNum(val_icbper, ' ', 2);
+    SYSTEM->justified(str_icbper_valtext, 6);
+
+    QString str_t;
+    if(documento.compare("Boleta") == 0){
+        str_t = QString().setNum(total - val_p_total_bolsa, ' ', 2);
+        SYSTEM->justified(str_t, 6);
+    }else{
+        str_t = QString().setNum(total, ' ', 2);
+        SYSTEM->justified(str_t, 6);
+    }
+
+    QString str_d = QString().setNum(ui->doubleSpinBox_delivery->value(), ' ', 1);
+    SYSTEM->justified(str_d, 6);
+    QString str_v = QString().setNum(ui->doubleSpinBox_vuelto->value(), ' ', 1);
+    SYSTEM->justified(str_v, 6);
+    SYSTEM->justified(str_t, 13);
+    QString str_sub_total = "Sub-Total: " + str_st;
+    QString str_igv = "IGV: " + str_i;
+    QString str_icbper = "ICBPER: " + str_icbper_valtext;
+    QString str_total = "Total: " + str_t;
+    QString str_delivery = "Delivery: " + str_d;
+    QString str_vuelto = "Vuelto: " + str_v;
+    QVector<QString> totales;
+    totales.push_back("------------------------");
+    if(documento.compare("Factura") == 0){
+        totales.push_back(str_sub_total);
+        totales.push_back(str_igv);
+        totales.push_back(str_icbper);
+    }
+    totales.push_back(str_total);
+    totales.push_back("------------------------");
+    totales.push_back(str_delivery);
+    totales.push_back(str_vuelto);
+    if(documento.compare("Boleta") == 0){
+        totales.push_back("------------------------");
+        for(int i = 0; i < ui->tableWidget->rowCount(); i++){
+            QString categoria = ui->tableWidget->item(i, CATEGORIA)->text();
+            //if(categoria.compare("bebidas", Qt::CaseInsensitive) != 0) continue;
+            QString cantidad = ui->tableWidget->item(i, CANTIDAD)->text();
+            QString unidad = ui->tableWidget->item(i, UNIDAD)->text();
+            QString descripcion = ui->tableWidget->item(i, NOMBRE)->text();
+
+            //QString peso = ui->tableWidget->item(i, 3)->text();
+            //QString p_unit = ui->tableWidget->item(i, 4)->text();
+            QString p_total = ui->tableWidget->item(i, PRECIO)->text();
+            QString icbper = ui->tableWidget->item(i, ICBPER)->text();
+
+            if(descripcion.compare("Bolsa") != 0){
+                continue;
+            }
+
+            //double p_total = ui->tableWidget->item(i, 5)->text().toDouble();
+            //QString str_p_total = QString().setNum(p_total, ' ', 1);
+
+            SYSTEM->align_left(cantidad, 10);
+            SYSTEM->align_left(unidad, 8);
+            SYSTEM->align_left(descripcion, 49);
+            //SYSTEM->align_left(peso, 13);
+            //SYSTEM->align_left(p_unit, 12);
+            SYSTEM->justified(p_total, 13);
+
+            QString text = cantidad + unidad
+                    + descripcion + "    "
+                    + p_total;
+            totales.push_back(text.mid(0, 42));
+            totales.push_back(text.mid(42, 42));
+            totales.push_back("------------------------");
+            QString str_icbper = "ICBPER: " + icbper;
+            QString str_total = "Total: " + p_total;
+            totales.push_back(str_total);
+            totales.push_back(str_icbper);
+            totales.push_back("------------------------");
+
+            centerTexts.push_back("                                    ");
+        }
+
+    }
+    QString forma_de_pago = QString("Forma de Pago:" + pago.toUpper());
+    totales.push_back(SYSTEM->centerText(forma_de_pago, 42));
+    //totales.push_back(" ");
+    //QString clave_wifi = "*** Clave Wifi: " + clave + " ***";
+    //totales.push_back(SYSTEM->centerText(clave_wifi, 42));
+
+    SYSTEM->rightTexts(totales, 42);
+
+    SYSTEM->epson_lineFeed(out);
+
+    for(int i = 0; i < totales.size(); i++){
+        SYSTEM->epson_printText(out, totales[i]);
+        //SYSTEM->epson_lineFeed(out);
+    }
+    //SYSTEM->epson_lineFeed(out);
+
+    //SYSTEM->insertImage(out, "footer.png");
+
+    SYSTEM->epson_lineFeed(out);
+    //SYSTEM->epson_printText(out, SYSTEM->centerText(QString("PAGOS LLAMAR A: CRISS: 967252119")));
+    //SYSTEM->epson_lineFeed(out);
+    SYSTEM->epson_lineFeed(out);
+    //SYSTEM->epson_printText(out, SYSTEM->centerText(QString("")));
+    if(pago.compare("A TITULO GRATUITO", Qt::CaseInsensitive) == 0){
+        SYSTEM->epson_printText(out, "Obs: Esta venta es tranferencia gratuita.");
+        SYSTEM->epson_lineFeed(out);
+    }
+    //SYSTEM->epson_printText(out, SYSTEM->centerText(QString("Para descargar su comprobante"), 42));
+    //SYSTEM->epson_printText(out, SYSTEM->centerText(QString("Ingrese a \"elpolloleal.com\""), 42));
+    //SYSTEM->epson_printText(out, SYSTEM->centerText(QString("\"'Cambiar a Boleta o Factura'\""), 48));
+
+    SYSTEM->epson_lineFeed(out);
+    SYSTEM->epson_lineFeed(out);
+    SYSTEM->epson_lineFeed(out);
+    SYSTEM->epson_lineFeed(out);
+    SYSTEM->epson_lineFeed(out);
+    SYSTEM->epson_lineFeed(out);
+    SYSTEM->epson_lineFeed(out);
+
+
+    out << (qint64)0x001B6401;
+
+
+    file.close();
+
+    QString app_dir = QCoreApplication::applicationDirPath();
+
+    QString cmp_release = app_dir.mid(app_dir.length()-8, 9);
+    QString str_rel = "";
+    //qDebug() << cmp_release << endl;
+    if(cmp_release.compare("/release") == 0){
+        str_rel = "/release";
+        //qDebug() << str_rel << endl;
+    }
+
+    app_dir = app_dir.mid(0, app_dir.length() - str_rel.length());
+    app_dir.replace("/","\\");
+    app_dir = "\"" + app_dir + "\\" + file.fileName() + "\"";
+
+    //app_dir = QDir::fromNativeSeparators(app_dir);
+
+    //QString lpt_print = QDir::fromNativeSeparators("\\\\localhost\\caja001");
+    QString lpt_print = "\"\\\\localhost\\STAR-SP700R\"";
+    //QString lpt_print = "\\\\localhost\\caja001";
+
+    //FILE * pFile;
+    //char buffer[] = { (char)0x0a };
+    //pFile = fopen ("c:\\test.txt", "wb");
+    //fwrite (buffer , sizeof(char), sizeof(buffer), pFile);
+    //fclose (pFile);
+    //system(command.toStdString().c_str());
+
+    //QProcess *myProcess = new QProcess();
+    QString command = "copy /b " + app_dir
+                        + " " + lpt_print + " < nul";
+
+    /*
+    QStringList arguments = QStringList();
+    arguments << argument_1;
+    connect(myProcess, SIGNAL(started())
+        , this, SLOT(on_myProccess_started()));
+    connect(myProcess, SIGNAL(finished(int, QProcess::ExitStatus))
+        , this, SLOT(on_myProccess_finished(int, QProcess::ExitStatus)));
+*/
+    //WinExec(command.toStdString().c_str(), SW_HIDE);
+    //ShellExecuteA(0, "open", "cmd.exe", command.toStdString().c_str(), 0, SW_HIDE);
+
+    qDebug() << command << endl;
+
+    {
+        QString app_dir = QCoreApplication::applicationDirPath();
+
+        QString cmp_release = app_dir.mid(app_dir.length()-8, 9);
+        QString str_rel = "";
+        //qDebug() << cmp_release << endl;
+        if(cmp_release.compare("/release") == 0){
+            str_rel = "/release";
+            //qDebug() << str_rel << endl;
+        }
+
+        app_dir = app_dir.mid(0, app_dir.length() - str_rel.length());
+        app_dir = "\""+ app_dir + "\"/chp.exe cmd /c ";
+        command = app_dir + command;
+    }
+
+    QProcess::execute(command);

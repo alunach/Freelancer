@@ -1,0 +1,247 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Invoice xmlns="urn:oasis:names:specification:ubl:schema:xsd:Invoice-2" xmlns:cac="urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2" xmlns:cbc="urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2" xmlns:ccts="urn:un:unece:uncefact:documentation:2" xmlns:ds="http://www.w3.org/2000/09/xmldsig#" xmlns:ext="urn:oasis:names:specification:ubl:schema:xsd:CommonExtensionComponents-2" xmlns:qdt="urn:oasis:names:specification:ubl:schema:xsd:QualifiedDatatypes-2" xmlns:udt="urn:un:unece:uncefact:data:specification:UnqualifiedDataTypesSchemaModule:2" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+<ext:UBLExtensions>
+<ext:UBLExtension>
+<ext:ExtensionContent>
+<Signature xmlns="http://www.w3.org/2000/09/xmldsig#">
+<SignedInfo>
+<CanonicalizationMethod Algorithm="http://www.w3.org/2001/10/xml-exc-c14n#"/>
+<SignatureMethod Algorithm="http://www.w3.org/2000/09/xmldsig#rsa-sha1"/>
+<Reference>
+<Transforms>
+<Transform Algorithm="http://www.w3.org/2000/09/xmldsig#enveloped-signature"/>
+</Transforms>
+<DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha1"/>
+<DigestValue>RWLXY1mhzBrWZ88QnuNNpDa2wIc=</DigestValue>
+</Reference>
+</SignedInfo>
+<SignatureValue>e3oSD1U5rsEGDNumi49CzNFPoAqRbsQkGrrEqU8TRQuXwVL+NMQ/eBjPIn29EFu6
+L6/vN6YoCdgKbFIFSli4r1h0ai/4n5XvA6z6KLTQym7GYEadkS2TCLBj6zK3revW
+xRBzeea+W3oZy13NoszBxFUtANISBydwi/wub2AF/W+ZioEDP7NYqX4fTkmuTdYm
+JFXrzsK5GTG2s4iDfWLCEEHENdWOLFD+Igqdkty+1Mjvu6vAAAKMNMjLni1gYIF6
+GBVhfTBRFIPhaflIl/onTG21GFfTY/XUiBEwjjD/XHf69zO8qPOL4wN2x3OgItbc
+kEb1S64CWYbPLomk5xGu8w==</SignatureValue>
+<KeyInfo>
+<X509Data>
+<X509SubjectName>CN=||USO TRIBUTARIO|| REST AGUSTINA TRADICION EIRL CDT 20605340360,OU=20605340360,OU=EREP_SUNAT_2021000090136,organizationIdentifier=NTRPE-20605340360,O=REST AGUSTINA TRADICION EIRL,L=MIRAFLORES,ST=AREQUIPA-AREQUIPA,C=PE</X509SubjectName>
+<X509Certificate>MIIInDCCBoSgAwIBAgIUBZxbscwb55OKD3BCZqJpwE+2jz8wDQYJKoZIhvcNAQEL
+BQAwbDELMAkGA1UEBhMCUEUxPDA6BgNVBAoMM1JlZ2lzdHJvIE5hY2lvbmFsIGRl
+IElkZW50aWZpY2FjacOzbiB5IEVzdGFkbyBDaXZpbDEfMB0GA1UEAwwWRUNFUC1S
+RU5JRUMgQ0EgQ2xhc3MgMTAeFw0yMTAyMTAyMTEzNDdaFw0yNDAyMTAyMTEzNDda
+MIIBBDELMAkGA1UEBhMCUEUxGjAYBgNVBAgMEUFSRVFVSVBBLUFSRVFVSVBBMRMw
+EQYDVQQHDApNSVJBRkxPUkVTMSUwIwYDVQQKDBxSRVNUIEFHVVNUSU5BIFRSQURJ
+Q0lPTiBFSVJMMRowGAYDVQRhDBFOVFJQRS0yMDYwNTM0MDM2MDEhMB8GA1UECwwY
+RVJFUF9TVU5BVF8yMDIxMDAwMDkwMTM2MRQwEgYDVQQLDAsyMDYwNTM0MDM2MDFI
+MEYGA1UEAww/fHxVU08gVFJJQlVUQVJJT3x8IFJFU1QgQUdVU1RJTkEgVFJBRElD
+SU9OIEVJUkwgQ0RUIDIwNjA1MzQwMzYwMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8A
+MIIBCgKCAQEAjn8oYqZftp6lmYMuNfIki2iTB2zQ8UcugpauwRMEvSCzyEFQF8UT
+hdUvtlTtIo5sEKiAzrsYE03lAXBnA+Zf2rO3SAA7GaXgf8anCWjmQMBPlopAl7zf
+EUT7Y9S3FeuwS1Q+VWK9A3fIQ0oboCcrC847y0cSgf330uNZxB+tcvnD4o2Mupdl
+YtbF+zlyHNYR26IrQlvWLfbMq7YsvZwzeyQSQFLpJbFMkDjc5sGkGWLnJo/QQ5J+
+38OyJUAM/OjAS5lgLNb3POu4OPQ0Ezv4m6Nfrl6pzdUg/NdSYSYULRRMJ7BI3lLQ
+2weJdo+RQFAe1QIATdznkXGs6orohl13mwIDAQABo4IDmjCCA5YwDAYDVR0TAQH/
+BAIwADAfBgNVHSMEGDAWgBRDFW7w09FrGykzQS1VrHEi0TylXTBuBggrBgEFBQcB
+AQRiMGAwNwYIKwYBBQUHMAKGK2h0dHA6Ly9jcnQucmVuaWVjLmdvYi5wZS9yb290
+My9jYWNsYXNzMS5jcnQwJQYIKwYBBQUHMAGGGWh0dHA6Ly9vY3NwLnJlbmllYy5n
+b2IucGUwggI3BgNVHSAEggIuMIICKjB3BhErBgEEAYKTZAIBAwEAZYdoADBiMDEG
+CCsGAQUFBwIBFiVodHRwczovL3d3dy5yZW5pZWMuZ29iLnBlL3JlcG9zaXRvcnkv
+MC0GCCsGAQUFBwIBFiFQb2ztdGljYSBHZW5lcmFsIGRlIENlcnRpZmljYWNp824w
+gcQGESsGAQQBgpNkAgEDAQBnh2gAMIGuMDIGCCsGAQUFBwIBFiZodHRwczovL3Br
+aS5yZW5pZWMuZ29iLnBlL3JlcG9zaXRvcmlvLzB4BggrBgEFBQcCAjBsHmoARABl
+AGMAbABhAHIAYQBjAGkA8wBuACAAZABlACAAUAByAOEAYwB0AGkAYwBhAHMAIABk
+AGUAIABDAGUAcgB0AGkAZgBpAGMAYQBjAGkA8wBuACAARQBDAEUAUAAtAFIARQBO
+AEkARQBDMIHnBhErBgEEAYKTZAIBAwEBZ4dzAzCB0TCBzgYIKwYBBQUHAgIwgcEe
+gb4AQwBlAHIAdABpAGYAaQBjAGEAZABvACAARABpAGcAaQB0AGEAbAAgAFQAcgBp
+AGIAdQB0AGEAcgBpAG8AIABwAGEAcgBhACAAQQBnAGUAbgB0AGUAIABBAHUAdABv
+AG0AYQB0AGkAegBhAGQAbwAgAEMAbABhAHMAcwAgADEALAAgAGUAbgAgAGMAdQBt
+AHAAbABpAG0AaQBlAG4AdABvACAAZABlAGwAIABEAEwAIABOALoAIAAxADMANwAw
+MBMGA1UdJQQMMAoGCCsGAQUFBwMEMHYGA1UdHwRvMG0wNKAyoDCGLmh0dHA6Ly9j
+cmwucmVuaWVjLmdvYi5wZS9jcmwvc2hhMi9jYWNsYXNzMS5jcmwwNaAzoDGGL2h0
+dHA6Ly9jcmwyLnJlbmllYy5nb2IucGUvY3JsL3NoYTIvY2FjbGFzczEuY3JsMB0G
+A1UdDgQWBBRjwjfEV6AZsjjr7cgA5gnwAhnR5DAOBgNVHQ8BAf8EBAMCBsAwDQYJ
+KoZIhvcNAQELBQADggIBAHX9tqUH2v7/cthrMhc+cZ73Nj4O9+f0gFG/s/uq56w1
+rpqR16dDHRZQPgm/FsW4FrvXqTO/86flU9gbsOQL1PsOkgP3SZMHcR9eHr/W1a6J
+wLp5mSAGRwCLC9HD+oX3ciZV1ofDZpT/YbjUwYzOEtQhcbq2909MS0GsmLLWj5E1
+F7VQU5k3uyJcr5RjUnvKq51Aooe5hSnsMj1zFIYSQ5oeAWbYmK0cYBhB57FdO5Z9
+erws/Gze+FBCeIcPHB9fhhQK/WnBGB/ch63Yn3+6yzUkKbG+W29SzP7VQe05rXGt
+rPsD+QdSyIkcwWHS7+Te8y+NC7DzKQLDyD9u98uw3vnip4c+JDhunQrBGrqGNpyi
+IQ3Bifv616HRUuHW9MqYctKldqNVbFBN/VQG0p7vSm7Z0pgVbhLcS0CZj3J+PDaY
++rqNLgDN/IG+t8S0aR5u3FYz1CyvWzuEFMlcsecXrPJJRO7wgeIOmUH6T61o1NmO
+Ce9K1xUZld/nFZW+4dGSvvKaWgfELH/iIocWLe6TtLb/t6DDpITiD9L33pZCAoXb
+OTpJlpEUBemO5fTwktOX5yzWIh/kfedoyB3YumLI8j6gs9e2QcoUMVRi8/2a5iWh
+hqQ6AJch72p6jW5lSlrmmMqODs1jbj+AdbIJnk6FfbrZt0lv1f2dNKNaS+6RiHXg</X509Certificate>
+</X509Data>
+</KeyInfo>
+</Signature></ext:ExtensionContent>
+</ext:UBLExtension>
+</ext:UBLExtensions>
+<cbc:UBLVersionID>2.1</cbc:UBLVersionID>
+<cbc:CustomizationID>2.0</cbc:CustomizationID>
+<cbc:ID>F001-326</cbc:ID>
+<cbc:IssueDate>2021-03-31</cbc:IssueDate>
+<cbc:IssueTime>11:03:32</cbc:IssueTime>
+<cbc:InvoiceTypeCode listID="0101">01</cbc:InvoiceTypeCode>
+<cbc:Note languageLocaleID="1000"><![CDATA[SON CINCUENTA Y TRES Y 00/100 SOLES]]></cbc:Note>
+<cbc:DocumentCurrencyCode>PEN</cbc:DocumentCurrencyCode>
+<cac:Signature>
+<cbc:ID>IDSignSP</cbc:ID>
+<cac:SignatoryParty>
+<cac:PartyIdentification>
+<cbc:ID>20603780923</cbc:ID>
+</cac:PartyIdentification>
+<cac:PartyName>
+<cbc:Name><![CDATA[RESTAURANT LA ESQUINA DE LA BENITA E.I.R.L.]]></cbc:Name>
+</cac:PartyName>
+</cac:SignatoryParty>
+<cac:DigitalSignatureAttachment>
+<cac:ExternalReference>
+<cbc:URI>#SignatureSP</cbc:URI>
+</cac:ExternalReference>
+</cac:DigitalSignatureAttachment>
+</cac:Signature>
+<cac:AccountingSupplierParty>
+<cac:Party>
+<cac:PartyIdentification>
+<cbc:ID schemeID="6">20603780923</cbc:ID>
+</cac:PartyIdentification>
+<cac:PartyName>
+<cbc:Name><![CDATA[-]]></cbc:Name>
+</cac:PartyName>
+<cac:PartyLegalEntity>
+<cbc:RegistrationName><![CDATA[RESTAURANT LA ESQUINA DE LA BENITA E.I.R.L.]]></cbc:RegistrationName>
+<cac:RegistrationAddress>
+<cbc:ID>040103</cbc:ID>
+<cbc:AddressTypeCode>0000</cbc:AddressTypeCode>
+<cbc:CitySubdivisionName>-</cbc:CitySubdivisionName>
+<cbc:CityName>AREQUIPA</cbc:CityName>
+<cbc:CountrySubentity>AREQUIPA</cbc:CountrySubentity>
+<cbc:District>CAYMA</cbc:District>
+<cac:AddressLine>
+<cbc:Line><![CDATA[AV. EL EJERCITO NRO. 913 RES. QUINTA GAMERO (CRUCE AVENIDA EJERCITO CON AVENIDA CAYMA) AREQUIPA - AREQUIPA - CAYMA]]></cbc:Line>
+</cac:AddressLine>
+<cac:Country>
+<cbc:IdentificationCode>PE</cbc:IdentificationCode>
+</cac:Country>
+</cac:RegistrationAddress>
+</cac:PartyLegalEntity>
+<cac:Contact>
+<cbc:Telephone>054-299956 958798459</cbc:Telephone>
+<cbc:ElectronicMail>-</cbc:ElectronicMail>
+</cac:Contact>
+</cac:Party>
+</cac:AccountingSupplierParty>
+<cac:AccountingCustomerParty>
+<cac:Party>
+<cac:PartyIdentification>
+<cbc:ID schemeID="6">20520006967</cbc:ID>
+</cac:PartyIdentification>
+<cac:PartyLegalEntity>
+<cbc:RegistrationName><![CDATA[INVERSIONES SANTA ROSA FERRETERA E.I.R.L.]]></cbc:RegistrationName>
+<cac:RegistrationAddress>
+<cac:AddressLine>
+<cbc:Line><![CDATA[AV. MARIANO LINO URQUIETA NRO. 810A URB. ILO MOQUEGUA - ILO - ILO]]></cbc:Line>
+</cac:AddressLine>
+<cac:Country>
+<cbc:IdentificationCode>PE</cbc:IdentificationCode>
+</cac:Country>
+</cac:RegistrationAddress>
+</cac:PartyLegalEntity>
+<cac:Contact>
+<cbc:Telephone/>
+<cbc:ElectronicMail/>
+</cac:Contact>
+</cac:Party>
+</cac:AccountingCustomerParty>
+<cac:TaxTotal>
+<cbc:TaxAmount currencyID="PEN">8.08</cbc:TaxAmount>
+<cac:TaxSubtotal>
+<cbc:TaxableAmount currencyID="PEN">44.92</cbc:TaxableAmount>
+<cbc:TaxAmount currencyID="PEN">8.08</cbc:TaxAmount>
+<cac:TaxCategory>
+<cac:TaxScheme>
+<cbc:ID>1000</cbc:ID>
+<cbc:Name>IGV</cbc:Name>
+<cbc:TaxTypeCode>VAT</cbc:TaxTypeCode>
+</cac:TaxScheme>
+</cac:TaxCategory>
+</cac:TaxSubtotal>
+</cac:TaxTotal>
+<cac:LegalMonetaryTotal>
+<cbc:LineExtensionAmount currencyID="PEN">44.92</cbc:LineExtensionAmount>
+<cbc:TaxInclusiveAmount currencyID="PEN">53.00</cbc:TaxInclusiveAmount>
+<cbc:AllowanceTotalAmount currencyID="PEN">0.00</cbc:AllowanceTotalAmount>
+<cbc:PayableAmount currencyID="PEN">53.00</cbc:PayableAmount>
+</cac:LegalMonetaryTotal>
+<cac:InvoiceLine>
+<cbc:ID>1</cbc:ID>
+<cbc:InvoicedQuantity unitCode="NIU">1</cbc:InvoicedQuantity>
+<cbc:LineExtensionAmount currencyID="PEN">19.49</cbc:LineExtensionAmount>
+<cac:PricingReference>
+<cac:AlternativeConditionPrice>
+<cbc:PriceAmount currencyID="PEN">23.00</cbc:PriceAmount>
+<cbc:PriceTypeCode>01</cbc:PriceTypeCode>
+</cac:AlternativeConditionPrice>
+</cac:PricingReference>
+<cac:TaxTotal>
+<cbc:TaxAmount currencyID="PEN">3.51</cbc:TaxAmount>
+<cac:TaxSubtotal>
+<cbc:TaxableAmount currencyID="PEN">19.49</cbc:TaxableAmount>
+<cbc:TaxAmount currencyID="PEN">3.51</cbc:TaxAmount>
+<cac:TaxCategory>
+<cbc:Percent>18.00</cbc:Percent>
+<cbc:TaxExemptionReasonCode>10</cbc:TaxExemptionReasonCode>
+<cac:TaxScheme>
+<cbc:ID>1000</cbc:ID>
+<cbc:Name>IGV</cbc:Name>
+<cbc:TaxTypeCode>VAT</cbc:TaxTypeCode>
+</cac:TaxScheme>
+</cac:TaxCategory>
+</cac:TaxSubtotal>
+</cac:TaxTotal>
+<cac:Item>
+<cbc:Description><![CDATA[MIXTO CON CHOCLO]]></cbc:Description>
+<cac:SellersItemIdentification>
+<cbc:ID>122</cbc:ID>
+</cac:SellersItemIdentification>
+</cac:Item>
+<cac:Price>
+<cbc:PriceAmount currencyID="PEN">19.49</cbc:PriceAmount>
+</cac:Price>
+</cac:InvoiceLine>
+<cac:InvoiceLine>
+<cbc:ID>2</cbc:ID>
+<cbc:InvoicedQuantity unitCode="NIU">2</cbc:InvoicedQuantity>
+<cbc:LineExtensionAmount currencyID="PEN">25.42</cbc:LineExtensionAmount>
+<cac:PricingReference>
+<cac:AlternativeConditionPrice>
+<cbc:PriceAmount currencyID="PEN">15.00</cbc:PriceAmount>
+<cbc:PriceTypeCode>01</cbc:PriceTypeCode>
+</cac:AlternativeConditionPrice>
+</cac:PricingReference>
+<cac:TaxTotal>
+<cbc:TaxAmount currencyID="PEN">4.58</cbc:TaxAmount>
+<cac:TaxSubtotal>
+<cbc:TaxableAmount currencyID="PEN">25.42</cbc:TaxableAmount>
+<cbc:TaxAmount currencyID="PEN">4.58</cbc:TaxAmount>
+<cac:TaxCategory>
+<cbc:Percent>18.00</cbc:Percent>
+<cbc:TaxExemptionReasonCode>10</cbc:TaxExemptionReasonCode>
+<cac:TaxScheme>
+<cbc:ID>1000</cbc:ID>
+<cbc:Name>IGV</cbc:Name>
+<cbc:TaxTypeCode>VAT</cbc:TaxTypeCode>
+</cac:TaxScheme>
+</cac:TaxCategory>
+</cac:TaxSubtotal>
+</cac:TaxTotal>
+<cac:Item>
+<cbc:Description><![CDATA[PANCITA PURA]]></cbc:Description>
+<cac:SellersItemIdentification>
+<cbc:ID>124</cbc:ID>
+</cac:SellersItemIdentification>
+</cac:Item>
+<cac:Price>
+<cbc:PriceAmount currencyID="PEN">12.71</cbc:PriceAmount>
+</cac:Price>
+</cac:InvoiceLine>
+</Invoice>

@@ -1,0 +1,59 @@
+# === Archivos ejecutables y binarios (en cualquier carpeta) ===
+**/*.exe
+**/*.dll
+**/*.so
+**/*.dylib
+**/*.out
+**/*.app
+**/*.a
+**/*.lib
+**/*.pdb
+**/*.o
+**/*.obj
+**/*.moc
+**/*.rcc
+**/*.ilk
+**/*.idb
+
+# === Certificados, claves y archivos sensibles ===
+**/*.pem
+**/*.pfx
+**/*.key
+**/*.crt
+
+# === Archivos de proyecto de Qt Creator ===
+**/*.pro.user*
+**/*.qmake.stash
+**/*.autosave
+
+# === Directorios de compilación de Qt Creator ===
+**/build-*/
+**/debug/
+**/release/
+
+# === Archivos temporales y de sistema operativo ===
+**/*.log
+**/*.tmp
+**/*.swp
+**/*.bak
+**/.DS_Store
+**/Thumbs.db
+
+# === CMake (si aplica) ===
+**/CMakeFiles/
+**/CMakeCache.txt
+**/cmake_install.cmake
+**/compile_commands.json
+
+# === Archivos de proyectos de Visual Studio (si aplica) ===
+**/*.sdf
+**/*.suo
+**/*.vcxproj*
+**/Makefile
+**/makefile
+
+# === Archivos de configuración de JetBrains/CLion (si aplica) ===
+**/.idea/
+
+# === Ignorar binarios y artefactos adicionales ===
+**/*.qrc.depends

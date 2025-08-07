@@ -1,0 +1,647 @@
+#include "sunatconsultaruc.h"
+
+#include <tesseract/baseapi.h>
+#include <leptonica/allheaders.h>
+#include <QWebEngineProfile>
+
+SunatConsultaRUC::SunatConsultaRUC(QWidget *parent) :
+    QWidget(parent)
+{	
+	view_consultaRuc = new QWebEngineView;
+	QWebEnginePage* page = view_consultaRuc->page();
+    connect(page, SIGNAL(loadFinished(bool)), this, SLOT(loadFinished(bool)));
+    //page->profile()->setPersistentCookiesPolicy(QWebEngineProfile::AllowPersistentCookies);
+
+    timer_ruc = new QTimer(this);
+    connect(timer_ruc, SIGNAL(timeout()), this, SLOT(show_time_ruc()));
+	
+	timer_datos = new QTimer(this);
+	connect(timer_datos, SIGNAL(timeout()), this, SLOT(show_time_datos()));
+
+    timer_consultar_loc_anexos = new QTimer(this);
+    connect(timer_consultar_loc_anexos, SIGNAL(timeout()), this, SLOT(show_time_consultar_loc_anexos()));
+
+    timer_establecimientos = new QTimer(this);
+    connect(timer_establecimientos, SIGNAL(timeout()), this, SLOT(show_time_establecimientos()));
+	
+	isLoad = false;
+    isRUCRead = false;
+    isDatosRead = false;
+    count = 0;
+	count_datos = 0;
+
+    tt_ruc = 0;
+	time_transcurred = 0;
+    time_establecimientos_transcurred = 0;
+
+    //firstTime_load = 0;
+
+    lock = false;
+}
+
+SunatConsultaRUC::~SunatConsultaRUC()
+{    
+	if (view_consultaRuc)
+		delete view_consultaRuc;
+    if (timer_ruc)
+        delete timer_ruc;
+    if (timer_datos){
+        delete timer_datos;
+    }
+    if (timer_consultar_loc_anexos)
+        delete timer_consultar_loc_anexos;
+    if (timer_establecimientos)
+        delete timer_establecimientos;
+}
+
+void SunatConsultaRUC::set_data(QLabel* label_captcha
+	, QLineEdit* le_ruc, QLineEdit* le_captcha
+	, QLineEdit* le_razonSocial, QLineEdit* le_tipoContribuyente
+	, QLineEdit* le_nombreComercial, QLineEdit* le_direccion
+    , QLineEdit* le_estado, QLineEdit* le_condicion, QTableWidget* table_establecimientos
+    , QLineEdit* le_correo, QLineEdit* le_telefono)
+{        
+    this->le_ruc = le_ruc;
+	QRegExp regExp_ruc("[0-9]{11,11}");
+	this->le_ruc->setValidator(new QRegExpValidator(regExp_ruc));
+
+	this->le_captcha = le_captcha;
+    QRegExp regExp_codigo_captcha("[a-zA-Z]{4,4}");    
+	this->le_captcha->setValidator(new QRegExpValidator(regExp_codigo_captcha));
+	this->le_captcha->setText("1234");
+
+	connect(this->le_ruc, SIGNAL(textEdited(QString)), this, SLOT(on_le_consulta_ruc_textEdited()));
+
+    this->label_captcha= label_captcha;
+
+	this->le_razonSocial = le_razonSocial;
+	this->le_tipoContribuyente = le_tipoContribuyente;
+	this->le_nombreComercial = le_nombreComercial;
+	this->le_estado = le_estado;
+	this->le_condicion = le_condicion;
+	this->le_direccion = le_direccion;
+    this->table_establecimientos = table_establecimientos;
+    this->le_telefono = le_telefono;
+    this->le_correo = le_correo;
+
+    //view_consultaRuc->setUrl(tr("http://e-consultaruc.sunat.gob.pe/cl-ti-itmrconsruc/jcrS00Alias"));
+    //label_captcha->show();
+
+    /*QThread* thread = new QThread;
+    connect(thread, SIGNAL(started()), this, SLOT(on_thread_loadWeb()));
+    connect(thread, SIGNAL(finished()), this, SLOT(on_thread_finished()));*/
+
+    //thread->start();
+    view_consultaRuc->load(tr("http://e-consultaruc.sunat.gob.pe/cl-ti-itmrconsruc/jcrS00Alias"));
+    //view_consultaRuc->show();
+    view_consultaRuc->setWindowTitle("SUNAT CONSULTA RUC");
+
+
+}
+
+void SunatConsultaRUC::show_time_datos()
+{	
+	//disconnect(timer_datos, SIGNAL(timeout()), this, SLOT(show_time_datos()));
+
+	setDatos();
+}
+void SunatConsultaRUC::show_time_ruc()
+{
+    setRUC();
+}
+
+void SunatConsultaRUC::loadFinished(bool b)
+{
+    //isLoad = b;
+
+    /*
+	if (firstTime_load == 0) {
+		firstTime_load++;
+		return;
+	}
+    */
+    //qDebug()<<"BEGIN"<<endl;
+
+    if(b){
+        /*if (le_ruc->text().length() == 11){
+            tt_ruc = 0;
+            timer_ruc->start(500);
+
+            //setRUC();
+        }*/
+    }
+
+}
+
+void SunatConsultaRUC::on_le_consulta_ruc_textEdited()
+{
+    if (!isSearch) return;
+
+	QString captcha = le_captcha->text();
+	QString ruc = le_ruc->text();
+
+    if (ruc.length() == 11){
+        QString str_query = "";
+        QSqlQuery query;
+        str_query += "SELECT nombre, direccion, telefono, email FROM persona";
+        str_query += " WHERE cod = '" + ruc + "'";
+
+        qDebug()<<str_query;
+        if(query.exec(str_query)){
+            if(query.next()){
+                QString nombre = query.value(0).toString();
+                QString direccion = query.value(1).toString();
+                QString telefono = query.value(2).toString();
+                QString email = query.value(3).toString();
+
+                le_razonSocial->setText(nombre);
+                le_direccion->setText(direccion);
+                if(le_telefono)
+                    le_telefono->setText(telefono);
+                if(le_correo)
+                    le_correo->setText(email);
+
+                return;
+            }
+        }else{
+            return;
+        }
+    }else{
+        return;
+    }
+
+
+    if (ruc.length() == 11){
+        /*if(responseAPI_RUC("https://api.apis.net.pe/v1/ruc?numero="+le_ruc->text())){
+
+        }else{
+            //responseAPI_DNI("https://api.reniec.cloud/dni/"+le_dni->text());
+        }*/
+
+        QWebEngineView* view = view_consultaRuc;
+        timer_consultar_loc_anexos->stop();
+        timer_datos->stop();
+        timer_establecimientos->stop();
+        timer_ruc->stop();
+
+        count = 0;
+        count_datos = 0;
+
+        tt_ruc = 0;
+        time_transcurred = 0;
+        time_establecimientos_transcurred = 0;
+
+        firstTime_load = 0;
+        delete view_consultaRuc;
+        view_consultaRuc = new QWebEngineView;
+        QWebEnginePage* page = view_consultaRuc->page();
+        connect(page, SIGNAL(loadFinished(bool)), this, SLOT(loadFinished(bool)));
+
+        view_consultaRuc->load(tr("https://e-consultaruc.sunat.gob.pe/cl-ti-itmrconsruc/jcrS00Alias"));
+
+        //view_consultaRuc->show();
+        view_consultaRuc->setWindowTitle("SUNAT CONSULTA RUC");
+        tt_ruc = 0;
+        timer_ruc->start(1000);
+
+    }else{
+        timer_consultar_loc_anexos->stop();
+        timer_datos->stop();
+        timer_establecimientos->stop();
+        timer_ruc->stop();
+
+        count = 0;
+        count_datos = 0;
+
+        tt_ruc = 0;
+        time_transcurred = 0;
+        time_establecimientos_transcurred = 0;
+
+        firstTime_load = 0;
+    }
+}
+
+void SunatConsultaRUC::setRUC()
+{
+    QWebEngineView* view = view_consultaRuc;
+    QWebEnginePage* page = view->page();
+    if(tt_ruc > 5000){
+        tt_ruc = 0;
+        timer_ruc->stop();
+    }
+    tt_ruc += 1000;
+
+    QString strJS = "document.getElementById('txtRuc').value = "+le_ruc->text()+";"
+    //"document.getElementById('btnAceptar').click()"
+    "document.getElementById('txtRuc').value";
+
+    /*"if(document.getElementsByClassName('btn btn-danger btnNuevaConsulta')[0] !== undefined && "
+    "document.getElementsByClassName('btn btn-danger btnNuevaConsulta')[0].textContent.localeCompare('Volver') == 0){ "
+    "document.getElementsByClassName('btn btn-danger btnNuevaConsulta')[0].click()"
+    "};"*/
+
+    /*page->runJavaScript(strJS, [](const QVariant &v) { //qDebug() << v.toString();
+    });
+    strJS = "document.getElementById('txtRuc').value = "+le_ruc->text()+";"
+            "document.getElementById('txtRuc').value;";
+            //"document.getElementById('btnAceptar').click()";*/
+	page->runJavaScript(strJS, [](const QVariant &v)
+	{
+        QFile file;
+        file.setFileName("ruc.txt");
+        if (!file.open(QIODevice::WriteOnly | QIODevice::Text))
+            return;
+
+        qDebug()<<v.toString()<<Qt::endl;
+        file.flush();
+        QTextStream out(&file);
+        out << v.toString();
+        file.close();
+	});
+    QFile file;
+    file.setFileName("ruc.txt");
+    if (!file.open(QIODevice::ReadWrite | QIODevice::Text)){
+        //return;
+    }
+    QString str_ruc;
+    str_ruc = file.readLine();
+    if(str_ruc.compare(le_ruc->text()) == 0){
+        strJS = "document.getElementById('btnAceptar').click()";
+        page->runJavaScript(strJS, [](const QVariant &v){
+        });
+
+        tt_ruc = 0;
+        timer_ruc->stop();
+        time_transcurred = 0;
+        timer_datos->start(1000);
+    }
+
+}
+
+void SunatConsultaRUC::setDatos()
+{
+    time_transcurred += 1000;
+    //qDebug() << "time_transcurred: " << time_transcurred << endl;
+
+    if (time_transcurred == 5000) {
+		time_transcurred = 0;
+		timer_datos->stop();
+
+		return;
+	}
+	
+    QWebEngineView* view = view_consultaRuc;
+    QWebEnginePage* page = view->page();
+    
+    int numItems = 50;
+
+	QString strJS = "var text = '';"
+		"for(i = 0; i < "+QString().setNum(numItems)+"; i++) {"
+        "text += document.getElementsByTagName('div')[i].innerText + '\\n\\n';"
+		"}";
+    //qDebug()<<"strJS: "<<strJS<<endl;
+
+	QFile file;
+	QString str_name_file = "sunat_datos.txt";
+		
+	page->runJavaScript(strJS, [=](const QVariant &v)
+	{
+        QFile file;
+        file.setFileName(str_name_file);
+		if (!file.open(QIODevice::WriteOnly | QIODevice::Text))
+			return;
+		file.flush();
+        qDebug() << v << endl;
+		QTextStream out(&file);
+		out << v.toString();
+        qDebug()<<v.toString()<<endl;
+		file.close();
+	});
+
+	QByteArray bArray;
+	QString str_document;
+		
+	file.setFileName(str_name_file);
+    if (!file.open(QIODevice::ReadOnly | QIODevice::Text)){
+        //return;
+    }
+	bArray = file.readAll();
+	str_document = QString().fromLatin1(bArray);
+
+	QList<QString> list_result;
+    list_result = str_document.split("\n\n", QString::SkipEmptyParts);
+    //qDebug()<<"str_document: "<<str_document<<endl;
+    //file.close();
+    qDebug()<<"Datos: "<<list_result<<Qt::endl;
+    QMap<QString, QString> map_items;
+
+    QList<QString> list_search{"Número de RUC:", "Tipo Contribuyente:"
+                            , "Nombre Comercial:", "Estado del Contribuyente:"
+                            , "Condición del Contribuyente:", "Domicilio Fiscal:"};
+
+    QList<QString> list_items;
+    for(int i = 0; i < list_search.size(); i++) {
+        for(int j = 0; j < list_result.size()-1; j++) {
+            if(list_result[j].compare(list_search[i]) == 0) {
+                QString result = list_result[j+1];
+                map_items[list_result[j]] = result;
+                //qDebug()<<result<<endl;
+                break;
+            }else{
+                //qDebug()<<"no result"<<endl;
+            }
+        }
+    }
+
+    qDebug()<<"no pasa"<<Qt::endl;
+    //if(list_items.size() < 3) return;
+
+    QString ruc_razon= map_items["Número de RUC:"];
+    int posMinus = ruc_razon.indexOf('-');
+    QString ruc = ruc_razon.mid(0, posMinus-1);
+
+    qDebug()<<"ruc: "<<ruc<<Qt::endl;
+    if (ruc.compare("") != 0 && this->le_ruc->text().compare(ruc) == 0) {
+        qDebug() << ruc_razon << Qt::endl;
+        this->ruc = le_ruc->text();
+
+		time_transcurred = 0;
+        timer_datos->stop();
+	} else {
+        qDebug() << ruc_razon << Qt::endl;
+		return;
+	}
+
+    QString razon = ruc_razon.mid(posMinus+2, ruc_razon.length()-(posMinus+2));
+
+	if (le_razonSocial)
+		le_razonSocial->setText(razon);
+	if (le_tipoContribuyente)
+        le_tipoContribuyente->setText(map_items["Tipo Contribuyente:"]);
+	if (le_nombreComercial)
+        le_nombreComercial->setText(map_items["Nombre Comercial:"]);
+	if (le_estado)
+        le_estado->setText(map_items["Estado del Contribuyente:"]);
+	if (le_condicion)
+        le_condicion->setText(map_items["Condición del Contribuyente:"]);
+	if (le_direccion)
+        le_direccion->setText(map_items["Domicilio Fiscal:"]);
+
+    strJS = "document.getElementsByClassName('btn btn-primary btn-sm btnInfLocAnex')[0].click()";
+
+    page->runJavaScript(strJS, [=](const QVariant &v){
+    });
+
+    table_establecimientos->setRowCount(0);
+    table_establecimientos->clearContents();
+
+    timer_consultar_loc_anexos->start(1000);
+}
+
+void SunatConsultaRUC::setEstablecimientos()
+{        
+    time_establecimientos_transcurred += 1000;
+    //qDebug() << "time_establecimientos_transcurred: " << time_establecimientos_transcurred << endl;
+
+    if (time_establecimientos_transcurred > 5000) {
+        time_establecimientos_transcurred = 0;
+        timer_establecimientos->stop();
+        return;
+    }
+
+    QFile file;
+    QString str_name_file = "sunat_ruc_e.txt";
+
+    QByteArray bArray_ruc;
+    QString str_ruc;
+
+    /*file.setFileName(str_name_file);
+    if (!file.open(QIODevice::ReadOnly | QIODevice::Text))
+        return;
+    bArray_ruc = file.readAll();
+    str_ruc = QString().fromLatin1(bArray_ruc);
+
+    file.close();
+
+    if(le_ruc->text().compare(str_ruc) == 0) {
+
+    }else{
+        return;
+    }*/
+
+    QString strJS = "var rows = document.getElementsByClassName('table')[0].rows.length;";
+    strJS += "var columns = document.getElementsByClassName('table')[0].rows[0].cells.length;";
+    strJS += "var text = rows + ' &&& ' + columns;";
+    strJS += "for(i=0; i < rows; i++) {";
+    strJS += "for(j=0; j < columns; j++) {";
+    strJS += "text += ' &&& '+document.getElementsByClassName('table')[0].getElementsByTagName('tr')[i].cells[j].innerText;";
+    strJS += "}";
+    strJS += "};text=document.getElementsByTagName('h3')[0].innerText+\" &&& \"+text";
+
+    //qDebug()<<"strJS: "<<strJS<<endl;
+
+    str_name_file = "sunat_establecimientos.txt";
+
+    QWebEngineView* view = view_consultaRuc;
+    QWebEnginePage* page = view->page();
+
+    page->runJavaScript(strJS, [=](const QVariant &v)
+    {
+        QFile file;
+        file.setFileName(str_name_file);
+        if (!file.open(QIODevice::WriteOnly | QIODevice::Text))
+            return;
+        file.flush();
+        qDebug() << v << Qt::endl;
+        QTextStream out(&file);
+        out << v.toString();
+        file.close();
+    });
+
+    QByteArray bArray;
+    QString str_document;
+
+    file.setFileName(str_name_file);
+    if (!file.open(QIODevice::ReadOnly | QIODevice::Text))
+        return;
+    bArray = file.readAll();
+    str_document = QString().fromLatin1(bArray);
+
+    QList<QString> list_result;
+    list_result = str_document.split("&&&", QString::SkipEmptyParts);
+    
+    file.close();
+
+    if(list_result.size() < 3) {
+        return;
+    }
+
+    QList<QString> list_title;
+    QString str_title = list_result[0].simplified();
+    list_title = str_title.split(" ", QString::SkipEmptyParts);
+
+    if(list_title.size() < 4) {
+        return;
+    }
+    QString ruc = list_title[3];
+    qDebug()<<"ruc: "<<ruc<<Qt::endl;
+    if(le_ruc->text().compare(ruc) == 0){
+
+    }else{
+        return;
+    }
+    time_establecimientos_transcurred = 0;
+    timer_establecimientos->stop();
+
+    int rows = list_result[1].simplified().toInt();
+    int columns = list_result[2].simplified().toInt();
+
+    //qDebug()<<list_result<<endl;
+    if (rows <= 0) {
+        return;
+    }
+
+    int count = 3;
+    //table_establecimientos->setColumnCount(columns);
+    QStringList list;
+    for(int j = 0; j < columns; j++) {
+        list<<list_result[count].simplified();
+        count++;
+    }
+    //table_establecimientos->setHorizontalHeaderLabels(list);
+
+    rows = rows - 1;
+    table_establecimientos->setRowCount(rows);
+
+    for(int i = 0; i < rows; i++) {
+        for(int j = 0; j < columns; j++) {
+            QTableWidgetItem* item = new QTableWidgetItem(list_result[count].simplified());
+            table_establecimientos->setItem(i, j, item);
+            item->setFlags(Qt::ItemIsEnabled
+                            | Qt::ItemIsSelectable);
+            count++;
+        }
+    }
+    SYSTEM->table_resize_to_contents(0, table_establecimientos);    
+}
+void SunatConsultaRUC::show_time_consultar_loc_anexos()
+{
+    consultar_anexos();
+    timer_consultar_loc_anexos->stop();
+    timer_establecimientos->start(100);
+}
+
+void SunatConsultaRUC::show_time_establecimientos()
+{
+    setEstablecimientos();
+}
+void SunatConsultaRUC::consultar_anexos()
+{
+    QWebEngineView* view = view_consultaRuc;
+    QWebEnginePage* page = view->page();
+
+    QString strJS = "for(i=0; i<frames[1].document.body.getElementsByTagName('form').length; i++) { ";
+    strJS += "if(frames[1].document.body.getElementsByTagName('form')[i].name.localeCompare('formLocAnex') == 0) {";
+    strJS += "var text = frames[1].document.body.getElementsByTagName('form')[i].nroRuc.value;";
+    strJS += "frames[1].document.body.getElementsByTagName('form')[i].submit.click();break;}};text;";
+    //qDebug()<<"strJS: "<<strJS<<endl;
+
+    QString str_name_file = "sunat_ruc_e.txt";
+
+    page->runJavaScript(strJS, [=](const QVariant &v)
+    {
+        QFile file;
+        file.setFileName(str_name_file);
+        if (!file.open(QIODevice::WriteOnly | QIODevice::Text))
+            return;
+        file.flush();
+        QTextStream out(&file);
+        out << v.toString();
+        file.close();
+    });
+}
+bool SunatConsultaRUC::responseAPI_RUC(QString strURL){
+    QNetworkAccessManager manager;
+    qDebug()<<"init html get"<<Qt::endl;
+    QNetworkReply *response = manager.get(QNetworkRequest(QUrl(strURL)));
+
+    int i = 5;
+    bool returnResponse = false;
+    while(i--){
+        if(le_ruc->text().length() == 8)
+            break;
+        QEventLoop eventLoop;
+        QThread* thread = new QThread();
+        //thread->deleteLater();
+
+        QTimer tT;
+
+        tT.setSingleShot(true);
+        connect(&tT, SIGNAL(timeout()), &eventLoop, SLOT(quit()));
+
+        connect(thread, SIGNAL(finished()), &eventLoop, SLOT(quit()));
+        qDebug()<<"init thread"<<Qt::endl;
+        thread->start();
+        qDebug()<<"init timer"<<Qt::endl;
+        tT.start(3000);
+
+        qDebug()<<"init event loop"<<Qt::endl;
+        eventLoop.exec();
+
+        if(tT.isActive()){
+            qDebug()<<"timer is active"<<Qt::endl;
+            // download complete
+            tT.stop();
+            //thread->terminate();
+
+        } else {
+            qDebug()<<"timeout"<<Qt::endl;
+            // timeout
+        }
+
+
+        if (response->error() == QNetworkReply::NoError) {
+            QString strReply = (QString)response->readAll();
+
+            //parse json
+            qDebug() << "Response:" << strReply;
+            QJsonDocument jsonResponse = QJsonDocument::fromJson(strReply.toUtf8());
+
+            QJsonObject jsonObj = jsonResponse.object();
+            QString ruc;
+            QString nombre;
+            QString direccion;
+            QString ubigeo;
+            if(strURL.compare("https://api.apis.net.pe/v1/ruc?numero="+le_ruc->text()) == 0){
+                ruc = jsonObj["numeroDocumento"].toString();
+                nombre = jsonObj["nombre"].toString();
+                direccion = jsonObj["direccion"].toString();
+                ubigeo = jsonObj["ubigeo"].toString();
+                qDebug() << "1:" << ruc;
+            }else{
+
+            }
+
+            if(ruc.compare(le_ruc->text()) == 0){
+                QString r_nombre = nombre;
+                QString r_direccion = direccion;
+
+                //SYSTEM->str_replace_tildes(str);
+                le_razonSocial->setText(r_nombre);
+                le_direccion->setText(r_direccion);
+                returnResponse = true;
+                //for(int i=-255; i<255; i++)
+                    //le_direccion->insert(QString((char)i)+QString().setNum(i));
+                break;
+            }else{
+                //break;
+            }
+
+
+        }else {
+
+        }
+    }
+    delete response;
+    return returnResponse;
+}

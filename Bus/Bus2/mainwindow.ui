@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>901</width>
+    <height>653</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>MainWindow</string>
+  </property>
+  <widget class="QWidget" name="centralWidget"/>
+  <widget class="QMenuBar" name="menuBar">
+   <property name="geometry">
+    <rect>
+     <x>0</x>
+     <y>0</y>
+     <width>901</width>
+     <height>26</height>
+    </rect>
+   </property>
+   <widget class="QMenu" name="menuBoleto">
+    <property name="title">
+     <string>Operaciones</string>
+    </property>
+    <addaction name="actionBoleto"/>
+    <addaction name="actionEncomienda"/>
+   </widget>
+   <widget class="QMenu" name="menuReportes">
+    <property name="title">
+     <string>Reportes</string>
+    </property>
+    <addaction name="actionLiquidacion"/>
+    <addaction name="actionResumen"/>
+   </widget>
+   <addaction name="menuBoleto"/>
+   <addaction name="menuReportes"/>
+  </widget>
+  <widget class="QToolBar" name="mainToolBar">
+   <attribute name="toolBarArea">
+    <enum>TopToolBarArea</enum>
+   </attribute>
+   <attribute name="toolBarBreak">
+    <bool>false</bool>
+   </attribute>
+  </widget>
+  <widget class="QStatusBar" name="statusBar"/>
+  <action name="actionBoleto">
+   <property name="text">
+    <string>Boleto</string>
+   </property>
+  </action>
+  <action name="actionEncomienda">
+   <property name="text">
+    <string>Encomienda</string>
+   </property>
+  </action>
+  <action name="actionLiquidacion">
+   <property name="text">
+    <string>Liquidacion</string>
+   </property>
+  </action>
+  <action name="actionResumen">
+   <property name="text">
+    <string>Resumen</string>
+   </property>
+  </action>
+ </widget>
+ <layoutdefault spacing="6" margin="11"/>
+ <resources/>
+ <connections/>
+</ui>

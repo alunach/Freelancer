@@ -1,0 +1,1 @@
+update comprobante c JOIN comprobante_has_producto ch ON c.id=ch.comprobante_id set ch.icbper=ch.cantidad*0.2 where date(c.fecha_emision)>='2020-01-01' AND c.tipo_item_nombre='Boleta' and ch.producto_id=174;
